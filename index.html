@@ -9,7 +9,7 @@
       rel="icon"
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=20260906-5" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
@@ -52,11 +52,11 @@
               <div class="calendar">Loading contributions...</div>
             </div>
             <div class="profile-links">
-              <a href="https://github.com/Connerj1234" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-github"></i> GitHub
+              <a href="https://github.com/Connerj1234" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <i class="fab fa-github" aria-hidden="true"></i><span class="profile-link-label">GitHub</span>
               </a>
-              <a href="https://www.linkedin.com/in/conner-jamison-16a20b208/" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-linkedin"></i> LinkedIn
+              <a href="https://www.linkedin.com/in/conner-jamison-16a20b208/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <i class="fab fa-linkedin" aria-hidden="true"></i><span class="profile-link-label">LinkedIn</span>
               </a>
             </div>
             <a
@@ -74,11 +74,11 @@
       <section class="content-column">
         <article class="panel" id="projects">
           <div class="panel-head">
-            <p class="eyebrow">Projects</p>
             <div class="panel-head-row">
-              <h2>Selected work</h2>
+              <h2>Projects</h2>
               <div class="project-switch" role="tablist" aria-label="Project category">
                 <button
+                  id="projects-professional-tab"
                   type="button"
                   class="project-switch-btn active"
                   data-project-view="professional"
@@ -89,10 +89,12 @@
                   Professional
                 </button>
                 <button
+                  id="projects-personal-tab"
                   type="button"
                   class="project-switch-btn"
                   data-project-view="personal"
                   role="tab"
+                  tabindex="-1"
                   aria-selected="false"
                   aria-controls="projects-personal"
                 >
@@ -102,7 +104,7 @@
             </div>
           </div>
 
-          <div class="project-view active" id="projects-professional" data-project-view-content="professional" role="tabpanel">
+          <div class="project-view active" id="projects-professional" data-project-view-content="professional" role="tabpanel" aria-labelledby="projects-professional-tab">
             <div class="project-grid">
               <article class="project-card">
                 <img src="./assets/Screenshot 2026-02-18 at 5.40.38 PM.png" alt="Earnings Intel Dashboard" />
@@ -167,7 +169,7 @@
             </div>
           </div>
 
-          <div class="project-view" id="projects-personal" data-project-view-content="personal" role="tabpanel" aria-hidden="true">
+          <div class="project-view" id="projects-personal" data-project-view-content="personal" role="tabpanel" aria-labelledby="projects-personal-tab" aria-hidden="true">
             <div class="project-grid">
               <article class="project-card">
                 <img src="./assets/Screenshot 2026-02-20 at 10.01.24 PM.png" alt="Atlanta United project preview" />
@@ -180,14 +182,24 @@
                   </div>
                 </div>
               </article>
+
+              <article class="project-card">
+                <img src="./assets/daily-brief-email-preview.webp" alt="Daily Brief email showing weather, local news, traffic, and holiday summaries" />
+                <div class="project-copy">
+                  <h3>Daily Brief</h3>
+                  <p>Automated morning briefing that gathers weather, Atlanta sports, markets, traffic, and news, then uses grounded AI summarization to deliver a concise daily email.</p>
+                  <div class="project-links">
+                    <a href="https://github.com/Connerj1234/Projects/tree/main/Daily-Brief" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
         </article>
 
         <article class="panel" id="contact">
           <div class="panel-head">
-            <p class="eyebrow">Contact</p>
-            <h2>Let us build something useful.</h2>
+            <h2>Contact</h2>
           </div>
 
           <div class="contact-layout">
@@ -218,6 +230,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="https://unpkg.com/github-calendar@latest/dist/github-calendar.min.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=20260906"></script>
   </body>
 </html>

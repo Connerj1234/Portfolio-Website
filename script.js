@@ -44,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const isActive = button.dataset.projectView === viewKey;
         button.classList.toggle("active", isActive);
         button.setAttribute("aria-selected", String(isActive));
+        button.tabIndex = isActive ? 0 : -1;
       });
 
       projectViews.forEach((view) => {
@@ -56,6 +57,24 @@ document.addEventListener("DOMContentLoaded", () => {
     projectSwitchButtons.forEach((button) => {
       button.addEventListener("click", () => {
         setProjectView(button.dataset.projectView);
+      });
+
+      button.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+
+        event.preventDefault();
+        const buttons = Array.from(projectSwitchButtons);
+        const currentIndex = buttons.indexOf(button);
+        let nextIndex = currentIndex;
+
+        if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
+        if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % buttons.length;
+        if (event.key === "Home") nextIndex = 0;
+        if (event.key === "End") nextIndex = buttons.length - 1;
+
+        const nextButton = buttons[nextIndex];
+        nextButton.focus();
+        setProjectView(nextButton.dataset.projectView);
       });
     });
   }

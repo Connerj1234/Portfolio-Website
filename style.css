@@ -305,6 +305,10 @@ body {
 }
 
 .profile-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 0.72rem 0.95rem;
@@ -406,6 +410,12 @@ body {
 
 .project-switch-btn:hover {
   color: var(--text);
+}
+
+.project-switch-btn:focus-visible,
+.project-links a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .project-switch-btn.active {
@@ -562,10 +572,32 @@ body {
   .profile-card {
     height: auto;
     min-height: auto;
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+    grid-template-areas:
+      "profile-top profile-actions"
+      "profile-info profile-actions";
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    column-gap: 1.25rem;
+    row-gap: 0.8rem;
+  }
+
+  .profile-top {
+    grid-area: profile-top;
+    align-self: start;
+  }
+
+  .info-grid {
+    grid-area: profile-info;
+    align-self: start;
+    margin-top: 0;
   }
 
   .profile-actions {
+    grid-area: profile-actions;
     grid-template-columns: 1fr;
+    margin-top: 0;
   }
 
   .profile-links {
@@ -574,38 +606,91 @@ body {
 }
 
 @media (max-width: 760px) {
+  .portfolio-shell,
+  .top-nav {
+    width: calc(100% - 1.25rem);
+  }
+
+  .portfolio-shell {
+    margin-top: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
   .panel-head-row {
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.75rem;
   }
 
   .project-switch {
     margin-left: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
   }
 
   .top-nav {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    align-items: center;
+    padding: 0.75rem 0.9rem;
+    margin-top: 0.65rem;
   }
 
   .brand-signature {
-    align-self: center;
+    width: 112px;
+    height: 34px;
   }
 
   .nav-links {
-    justify-content: space-between;
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+
+  .nav-link {
+    font-size: 0.86rem;
+    padding: 0.45rem 0.65rem;
   }
 
   .profile-card {
     min-height: auto;
+    display: flex;
+    align-items: stretch;
+    padding: 1.1rem;
   }
 
   .profile-top {
-    align-items: flex-start;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .profile-identity {
+    min-height: 0;
+  }
+
+  .info-grid {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .profile-card h1 {
+    font-size: clamp(1.25rem, 6vw, 1.5rem);
+  }
+
+  .profile-photo-wrap {
+    width: 68px;
+    order: -1;
   }
 
   .project-card {
     grid-template-columns: 1fr;
+  }
+
+  .project-card img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
   }
 
   .contact-layout {
@@ -617,7 +702,28 @@ body {
   }
 
   .profile-links {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .profile-links a {
+    width: 100%;
+    height: 44px;
+    padding: 0;
+    font-size: 1.05rem;
+  }
+
+  .profile-link-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .github-widget {
@@ -632,4 +738,19 @@ body {
   .panel-head h2 {
     font-size: 1.35rem;
   }
+}
+
+@media (max-width: 360px) {
+  .brand-signature {
+    width: 96px;
+  }
+
+  .nav-links {
+    gap: 0.15rem;
+  }
+
+  .nav-link {
+    padding-inline: 0.5rem;
+  }
+
 }
