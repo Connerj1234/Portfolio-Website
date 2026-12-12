@@ -494,6 +494,10 @@ body {
   border: 1px solid var(--line);
 }
 
+.daily-brief-preview {
+  object-position: center top;
+}
+
 .project-copy {
   order: 1;
   padding: 0;
