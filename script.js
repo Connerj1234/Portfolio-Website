@@ -30,9 +30,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  setActiveLink();
-  window.addEventListener("scroll", setActiveLink);
-  new ResizeObserver(setActiveLink).observe(document.body);
+  const shell = document.querySelector(".portfolio-shell");
+  const profile = document.querySelector(".profile-column");
+  const updateLayout = () => {
+    setActiveLink();
+    // Keep the bottom edge in place while the header scrolls out of view.
+    const top = Math.max(0, shell.getBoundingClientRect().top);
+    profile.style.setProperty("--shell-top", `${top}px`);
+  };
+
+  updateLayout();
+  window.addEventListener("scroll", updateLayout);
+  window.addEventListener("resize", updateLayout);
+  const layoutObserver = new ResizeObserver(updateLayout);
+  layoutObserver.observe(document.body);
+  layoutObserver.observe(document.querySelector(".top-nav"));
 
   const projectSwitchButtons = document.querySelectorAll(".project-switch-btn");
   const projectViews = document.querySelectorAll(".project-view");

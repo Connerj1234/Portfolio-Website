@@ -108,7 +108,7 @@ body {
 .profile-column {
   position: sticky;
   top: 1rem;
-  height: calc(100vh - 2rem);
+  height: calc(100vh - 1rem - max(1rem, var(--shell-top, 1rem)));
 }
 
 .profile-card {
@@ -810,6 +810,14 @@ body {
   .project-card:hover {
     transform: none;
   }
+}
+
+@media (min-width: 1041px) and (min-height: 601px) and (max-height: 680px) {
+  .profile-card { padding-block: 0.75rem; }
+  .profile-photo-wrap { width: 64px; }
+  .info-grid { margin-top: 0.5rem; }
+  .profile-actions { gap: 0.5rem; }
+  .profile-links a, .profile-actions .btn { padding-block: 0.45rem; }
 }
 
 @media (min-width: 1041px) and (max-height: 600px) {
