@@ -108,7 +108,7 @@ body {
 .profile-column {
   position: sticky;
   top: 1rem;
-  height: min(660px, 100vh - 2rem);
+  height: calc(100vh - 2rem);
 }
 
 .profile-card {
