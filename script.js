@@ -8,32 +8,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const sections = document.querySelectorAll(".panel[id]");
   const navLinks = document.querySelectorAll(".nav-link");
 
+  let activeSection;
   const setActiveLink = () => {
     let current = sections[0] ? sections[0].id : "projects";
+    const atBottom = window.scrollY > 0 &&
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
     sections.forEach((section) => {
-      const sectionTop = section.offsetTop - 180;
-      if (window.scrollY >= sectionTop) {
+      const sectionTop = section.getBoundingClientRect().top;
+      if (sectionTop <= 180 || atBottom) {
         current = section.id;
       }
     });
 
+    if (activeSection === current) return;
+    activeSection = current;
     navLinks.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
+      const active = link.hash === `#${current}`;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
   };
 
   setActiveLink();
   window.addEventListener("scroll", setActiveLink);
-
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", (event) => {
-      const targetId = anchor.getAttribute("href");
-      const target = document.querySelector(targetId);
-      if (!target) return;
-      event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  });
+  new ResizeObserver(setActiveLink).observe(document.body);
 
   const projectSwitchButtons = document.querySelectorAll(".project-switch-btn");
   const projectViews = document.querySelectorAll(".project-view");
@@ -80,96 +79,29 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const githubCalendarRoot = document.querySelector(".calendar");
-  if (githubCalendarRoot && typeof GitHubCalendar !== "undefined") {
-    initializeCustomGitHubWidget(githubCalendarRoot, "Connerj1234");
-  }
+  if (githubCalendarRoot) initializeCustomGitHubWidget(githubCalendarRoot, "Connerj1234");
 });
 
-function initializeCustomGitHubWidget(root, username) {
-  const source = document.createElement("div");
-  source.className = "calendar-source";
-  root.parentElement.appendChild(source);
-
-  const observer = new MutationObserver(() => {
-    const days = Array.from(source.querySelectorAll(".ContributionCalendar-day"));
-    if (!days.length) return;
-    observer.disconnect();
-    renderCustomGitHubGrid(root, username, days);
-  });
-
-  observer.observe(source, { childList: true, subtree: true });
-
-  GitHubCalendar(source, username, {
-    responsive: false,
-    tooltips: false,
-    global_stats: false,
-  });
-}
-
-async function fetchFourMonthContributionTotal(username, startDate, endDate) {
+async function initializeCustomGitHubWidget(root, username) {
   try {
-    const endpoint = `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}`;
-    const response = await fetch(endpoint, { cache: "no-store" });
-    if (!response.ok) return null;
+    const endpoint = `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`;
+    const response = await fetch(endpoint, { signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error("Calendar unavailable");
 
-    const payload = await response.json();
-    const items = Array.isArray(payload?.contributions) ? payload.contributions : [];
-
-    let total = 0;
-    items.forEach((item) => {
-      if (!item || typeof item.date !== "string") return;
-      if (item.date >= startDate && item.date <= endDate) {
-        total += Number(item.count) || 0;
-      }
-    });
-
-    return total;
-  } catch (error) {
-    return null;
+    const { contributions } = await response.json();
+    const days = contributions.filter(({ date, count, level }) =>
+      /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+      Number.isSafeInteger(count) && count >= 0 &&
+      Number.isInteger(level) && level >= 0 && level <= 4
+    ).sort((a, b) => a.date.localeCompare(b.date));
+    if (!days.length) throw new Error("No calendar data");
+    renderCustomGitHubGrid(root, username, days);
+  } catch {
+    root.textContent = "Activity unavailable. View my profile on GitHub below.";
   }
 }
 
-function renderCustomGitHubGrid(root, username, dayNodes) {
-  const extractContributionCount = (day) => {
-    const attrCandidates = [
-      day.getAttribute("data-count"),
-      day.getAttribute("data-value"),
-      day.getAttribute("aria-label"),
-      day.getAttribute("title"),
-      day.parentElement ? day.parentElement.getAttribute("data-original-title") : "",
-      day.closest("[data-original-title]") ? day.closest("[data-original-title]").getAttribute("data-original-title") : "",
-      day.dataset ? day.dataset.count : "",
-      day.dataset ? day.dataset.value : "",
-      day.querySelector("title") ? day.querySelector("title").textContent : "",
-    ];
-
-    for (const candidate of attrCandidates) {
-      if (!candidate) continue;
-      const numeric = Number(candidate);
-      if (Number.isFinite(numeric)) return numeric;
-      const match = String(candidate).match(/(\d+)\s+contributions?/i);
-      if (match) return Number(match[1]);
-      if (/no contributions?/i.test(String(candidate))) return 0;
-    }
-
-    return 0;
-  };
-
-  const contributions = dayNodes
-    .map((day) => {
-      const date = day.getAttribute("data-date");
-      const level = Number(day.getAttribute("data-level")) || 0;
-      const count = extractContributionCount(day);
-      return { date, level, count };
-    })
-    .filter((entry) => entry.date)
-    .sort((a, b) => a.date.localeCompare(b.date));
-
-  if (!contributions.length) {
-    root.textContent = "Unable to load contributions right now.";
-    return;
-  }
-
+function renderCustomGitHubGrid(root, username, contributions) {
   const monthShort = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const lastDate = new Date(`${contributions[contributions.length - 1].date}T00:00:00Z`);
   const rangeStart = new Date(lastDate);
@@ -217,7 +149,7 @@ function renderCustomGitHubGrid(root, username, dayNodes) {
     }
   });
 
-  root.innerHTML = "";
+  root.replaceChildren();
 
   const link = document.createElement("a");
   link.className = "gh-activity-link";
@@ -234,8 +166,9 @@ function renderCustomGitHubGrid(root, username, dayNodes) {
   monthMarkers.forEach((marker) => {
     const label = document.createElement("span");
     label.className = "gh-month-label";
-    const denominator = Math.max(weeks.length - 1, 1);
+    const denominator = weeks.length;
     label.style.left = `${(marker.index / denominator) * 100}%`;
+    if (marker.index === weeks.length - 1) label.style.left = "calc(100% - 2em)";
     label.textContent = marker.label;
     months.appendChild(label);
   });
@@ -263,14 +196,6 @@ function renderCustomGitHubGrid(root, username, dayNodes) {
   summary.className = "gh-summary";
   summary.textContent = `${total} contributions in the last 4 months`;
   root.appendChild(summary);
-
-  const startKey = rangeStart.toISOString().slice(0, 10);
-  const endKey = lastDate.toISOString().slice(0, 10);
-  fetchFourMonthContributionTotal(username, startKey, endKey).then((apiTotal) => {
-    if (typeof apiTotal === "number") {
-      summary.textContent = `${apiTotal} contributions in the last 4 months`;
-    }
-  });
 }
 
 const contactForm = document.getElementById("contact-form");
@@ -280,44 +205,47 @@ const EMAILJS_TEMPLATE_ID = "template_07pmf12";
 const EMAILJS_PUBLIC_KEY = "Cwh2IHGKHlUtxZeSW";
 
 if (contactForm && contactMessage) {
-  contactForm.addEventListener("submit", function (event) {
+  const submit = contactForm.querySelector('button[type="submit"]');
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submit.disabled) return;
 
-    if (typeof emailjs === "undefined") {
-      contactMessage.textContent = "Email service failed to load. Refresh and try again.";
-      contactMessage.style.color = "#b91c1c";
+    const name = contactForm.user_name.value.trim();
+    const email = contactForm.user_email.value.trim();
+    const message = contactForm.user_message.value.trim();
+    if (!name || !email || !message) {
+      contactMessage.dataset.state = "error";
+      contactMessage.textContent = "Please enter your name, email and message.";
       return;
     }
 
-    const formData = {
-      user_name: this.user_name.value,
-      user_email: this.user_email.value,
-      user_message: this.user_message.value,
-      from_name: this.user_name.value,
-      from_email: this.user_email.value,
-      message: this.user_message.value,
-      reply_to: this.user_email.value,
-    };
-
-    contactMessage.textContent = "Sending message...";
-    contactMessage.style.color = "#0f766e";
-
-    emailjs
-      .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formData)
-      .then(() => {
-        contactMessage.textContent = "Message sent successfully!";
-        contactMessage.style.color = "#15803d";
-        this.reset();
-      })
-      .catch((error) => {
-        const details = error?.text || error?.message || "Unknown EmailJS error";
-        contactMessage.textContent = `Failed to send: ${details}`;
-        contactMessage.style.color = "#b91c1c";
-        console.error("EmailJS send failed", error);
+    submit.disabled = true;
+    contactMessage.dataset.state = "sending";
+    contactMessage.textContent = "Sending message…";
+    try {
+      const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({
+          service_id: EMAILJS_SERVICE_ID,
+          template_id: EMAILJS_TEMPLATE_ID,
+          user_id: EMAILJS_PUBLIC_KEY,
+          template_params: {
+            user_name: name, user_email: email, user_message: message,
+            from_name: name, from_email: email, message, reply_to: email,
+          },
+        }),
       });
+      if (!response.ok) throw new Error("Email service unavailable");
+      contactMessage.dataset.state = "success";
+      contactMessage.textContent = "Message sent successfully!";
+      contactForm.reset();
+    } catch {
+      contactMessage.dataset.state = "error";
+      contactMessage.textContent = "Couldn’t confirm delivery. Please try again later.";
+    } finally {
+      submit.disabled = false;
+    }
   });
-
-  if (typeof emailjs !== "undefined") {
-    emailjs.init(EMAILJS_PUBLIC_KEY);
-  }
 }

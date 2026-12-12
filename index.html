@@ -9,11 +9,9 @@
       rel="icon"
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>"
     />
-    <link rel="stylesheet" href="style.css?v=20260906-5" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Sora:wght@400;600;700&amp;display=swap" />
+    <link rel="stylesheet" href="style.css?v=20261212" />
   </head>
   <body>
     <div class="background-layer" aria-hidden="true"></div>
@@ -34,9 +32,10 @@
           <div class="profile-top">
             <div class="profile-identity">
               <h1>Conner Jamison</h1>
+              <p class="profile-tagline">Data Science &amp; Analytics</p>
             </div>
             <div class="profile-photo-wrap">
-              <img src="./assets/Profile Pic (1).png" alt="Conner Jamison" />
+              <img src="./assets/profile.webp" alt="Conner Jamison" />
             </div>
           </div>
 
@@ -53,10 +52,10 @@
             </div>
             <div class="profile-links">
               <a href="https://github.com/Connerj1234" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-                <i class="fab fa-github" aria-hidden="true"></i><span class="profile-link-label">GitHub</span>
+                <i class="social-icon github" aria-hidden="true"></i><span class="profile-link-label">GitHub</span>
               </a>
               <a href="https://www.linkedin.com/in/conner-jamison-16a20b208/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                <i class="fab fa-linkedin" aria-hidden="true"></i><span class="profile-link-label">LinkedIn</span>
+                <i class="social-icon linkedin" aria-hidden="true"></i><span class="profile-link-label">LinkedIn</span>
               </a>
             </div>
             <a
@@ -107,55 +106,65 @@
           <div class="project-view active" id="projects-professional" data-project-view-content="professional" role="tabpanel" aria-labelledby="projects-professional-tab">
             <div class="project-grid">
               <article class="project-card">
-                <img src="./assets/Screenshot 2026-02-18 at 5.40.38 PM.png" alt="Earnings Intel Dashboard" />
+                <a class="project-preview" href="https://earnings.connerjamison.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Earnings Intel live demo in a new tab">
+                  <img src="./assets/earnings.webp" alt="Earnings Intel Dashboard" />
+                </a>
                 <div class="project-copy">
                   <h3>Earnings Intel</h3>
                   <p>Earnings-focused analytics dashboard for exploring company performance and trends.</p>
                   <div class="project-links">
                     <a href="https://github.com/Connerj1234/Projects/tree/main/Earnings-Intel" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://earnings.connerjamison.com/" target="_blank" rel="noopener noreferrer">Dashboard</a>
+                    <a href="https://earnings.connerjamison.com/" target="_blank" rel="noopener noreferrer">Live Demo</a>
                   </div>
                 </div>
               </article>
 
               <article class="project-card">
-                <img src="./assets/Screenshot 2026-02-17 at 5.09.55 PM.png" alt="MLS Predictions" />
+                <a class="project-preview" href="https://mls.connerjamison.com/" target="_blank" rel="noopener noreferrer" aria-label="Open MLS Predictions live demo in a new tab">
+                  <img src="./assets/mls.webp" alt="MLS Predictions" />
+                </a>
                 <div class="project-copy">
                   <h3>MLS Predictions</h3>
                   <p>Predictive analysis and visualization focused on MLS outcomes and trends.</p>
                   <div class="project-links">
                     <a href="https://github.com/Connerj1234/Projects/tree/main/MLS-Predictions" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://mls.connerjamison.com/" target="_blank" rel="noopener noreferrer">Dashboard</a>
+                    <a href="https://mls.connerjamison.com/" target="_blank" rel="noopener noreferrer">Live Demo</a>
                   </div>
                 </div>
               </article>
 
               <article class="project-card">
-                <img src="./assets/Screenshot 2026-02-25 at 9.53.11 PM.png" alt="Explain Anything Engine" />
+                <a class="project-preview" href="https://engine.connerjamison.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Explain Anything Engine live demo in a new tab">
+                  <img loading="lazy" decoding="async" src="./assets/engine.webp" alt="Explain Anything Engine" />
+                </a>
                 <div class="project-copy">
                   <h3>Explain Anything Engine</h3>
                   <p>AI-powered learning tool that turns any topic into clear, layered explanations tailored to the user.</p>
                   <div class="project-links">
                     <a href="https://github.com/Connerj1234/Projects/tree/main/explain-anything-engine" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://engine.connerjamison.com/" target="_blank" rel="noopener noreferrer">Website</a>
+                    <a href="https://engine.connerjamison.com/" target="_blank" rel="noopener noreferrer">Live Demo</a>
                   </div>
                 </div>
               </article>
 
               <article class="project-card">
-                <img src="./assets/Screenshot 2026-02-17 at 8.01.19 PM.png" alt="Productivity Dashboard" />
+                <a class="project-preview" href="https://productivity.connerjamison.com/main/dashboard" target="_blank" rel="noopener noreferrer" aria-label="Open Productivity live demo in a new tab">
+                  <img loading="lazy" decoding="async" src="./assets/productivity.webp" alt="Productivity Dashboard" />
+                </a>
                 <div class="project-copy">
                   <h3>Productivity</h3>
                   <p>Interactive dashboard for tracking productivity patterns and daily performance insights.</p>
                   <div class="project-links">
                     <a href="https://github.com/Connerj1234/Projects/tree/main/assignment-dashboard-v2" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://productivity.connerjamison.com/main/dashboard" target="_blank" rel="noopener noreferrer">Dashboard</a>
+                    <a href="https://productivity.connerjamison.com/main/dashboard" target="_blank" rel="noopener noreferrer">Live Demo</a>
                   </div>
                 </div>
               </article>
 
               <article class="project-card">
-                <img src="./assets/Screenshot 2024-11-16 at 2.44.19 PM.png" alt="Sales Data" />
+                <a class="project-preview" href="https://docs.google.com/presentation/d/1_vrqPVFloPCiD4ODom796znwVO34TL_G7wH8ueZ21N4/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Open Sales Data live demo in a new tab">
+                  <img loading="lazy" decoding="async" src="./assets/sales.webp" alt="Sales Data" />
+                </a>
                 <div class="project-copy">
                   <h3>Sales Data</h3>
                   <p>Data storytelling and metric analysis on online sales performance.</p>
@@ -172,25 +181,29 @@
           <div class="project-view" id="projects-personal" data-project-view-content="personal" role="tabpanel" aria-labelledby="projects-personal-tab" aria-hidden="true">
             <div class="project-grid">
               <article class="project-card">
-                <img src="./assets/Screenshot 2026-02-20 at 10.01.24 PM.png" alt="Atlanta United project preview" />
+                <a class="project-preview" href="https://atlutd.connerjamison.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Atlanta United Hub live demo in a new tab">
+                  <img loading="lazy" decoding="async" src="./assets/atlanta.webp" alt="Atlanta United project preview" />
+                </a>
                 <div class="project-copy">
                   <h3>Atlanta United Hub</h3>
                   <p>Personal fan project for exploring Atlanta United data, updates, and content in one place.</p>
                   <div class="project-links">
                     <a href="https://github.com/Connerj1234/Projects/tree/main/atlanta-united" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://atlutd.connerjamison.com/" target="_blank" rel="noopener noreferrer">Website</a>
+                    <a href="https://atlutd.connerjamison.com/" target="_blank" rel="noopener noreferrer">Live Demo</a>
                   </div>
                 </div>
               </article>
 
               <article class="project-card">
-                <img src="./assets/daily-brief-dashboard-preview.webp" alt="Daily Brief dashboard showing the day's top story, traffic, and Atlanta sports highlights" />
+                <a class="project-preview" href="https://dailybrief.connerjamison.com" target="_blank" rel="noopener noreferrer" aria-label="Open Daily Brief live demo in a new tab">
+                  <img loading="lazy" decoding="async" src="./assets/daily-brief-dashboard-preview.webp" alt="Daily Brief dashboard showing the day's top story, traffic, and Atlanta sports highlights" />
+                </a>
                 <div class="project-copy">
                   <h3>Daily Brief</h3>
                   <p>Local-first morning briefing that gathers weather, Atlanta sports, markets, traffic, and news into a concise email and a responsive, source-linked daily dashboard.</p>
                   <div class="project-links">
                     <a href="https://github.com/Connerj1234/Projects/tree/main/Daily-Brief" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://dailybrief.connerjamison.com" target="_blank" rel="noopener noreferrer">Website</a>
+                    <a href="https://dailybrief.connerjamison.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
                   </div>
                 </div>
               </article>
@@ -204,18 +217,18 @@
           </div>
 
           <div class="contact-layout">
-            <form id="contact-form" class="contact-form">
+            <form method="post" id="contact-form" class="contact-form">
               <label>
                 <span>Name</span>
-                <input type="text" name="user_name" required />
+                <input type="text" name="user_name" autocomplete="name" maxlength="100" required />
               </label>
               <label>
                 <span>Email</span>
-                <input type="email" name="user_email" required />
+                <input type="email" name="user_email" autocomplete="email" maxlength="254" required />
               </label>
               <label>
                 <span>Message</span>
-                <textarea name="user_message" rows="5" required></textarea>
+                <textarea name="user_message" rows="5" maxlength="5000" required></textarea>
               </label>
               <button type="submit" class="btn btn-primary">Send Message</button>
               <p class="contact-message" id="contact-message" aria-live="polite"></p>
@@ -229,8 +242,6 @@
       <p id="copyright"></p>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script src="https://unpkg.com/github-calendar@latest/dist/github-calendar.min.js"></script>
-    <script src="script.js?v=20260906"></script>
+    <script src="script.js?v=20261212"></script>
   </body>
 </html>
